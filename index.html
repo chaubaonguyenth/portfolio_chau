@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nguyễn Thiện Bảo Châu – Business Analyst (Banking & Fintech)</title>
+<meta name="claude:search" content="Trang portfolio của một Business Analyst ngành ngân hàng. Gồm case study số hóa quy trình cho vay tiêu dùng trực tuyến, bảng quyết định và bộ mô phỏng phê duyệt hồ sơ vay chạy ngay trên trang. Giao diện nền sáng, thanh mục lục bên trái, chữ sans-serif.">
+<link rel="icon" href="data:,">
+<meta name="description" content="Portfolio Business Analyst ngân hàng: case study số hóa quy trình cho vay tiêu dùng trực tuyến.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E2238;--mut:#4A5B70;--paper:#F3F5F8;--card:#fff;--line:#D5DCE5;--acc:#0B6B63;--accbg:#DDF1EE;--warn:#FDF0D5;--warnt:#7A4700;--bad:#FBE0E0;--badt:#8A1C1C;--ok:#D8F0DE;--okt:#155C2B;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1160px;margin:0 auto;gap:56px;padding:0 24px}
+aside{position:sticky;top:0;align-self:start;padding:40px 0;height:100vh;display:flex;flex-direction:column;gap:28px}
+aside .who{font-weight:800;font-size:20px;line-height:1.25}
+aside .role{color:var(--mut);font-size:14px;margin-top:4px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{color:var(--mut);text-decoration:none;padding:7px 12px;border-left:3px solid var(--line);font-size:14px;font-weight:500}
+nav a:hover{color:var(--ink);border-color:var(--acc)}
+main{padding:56px 0 96px;min-width:0}
+section{margin-bottom:72px;scroll-margin-top:24px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.1;font-weight:800;margin:0 0 20px;letter-spacing:-.02em;max-width:18ch}
+h2{font-size:26px;line-height:1.25;font-weight:800;margin:0 0 18px;letter-spacing:-.01em}
+h3{font-size:17px;margin:28px 0 8px;font-weight:600}
+p{margin:0 0 14px;max-width:68ch}
+.lead{font-size:19px;color:var(--mut);max-width:60ch}
+.note{background:var(--warn);color:var(--warnt);border-radius:8px;padding:12px 16px;font-size:14px;max-width:68ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.box h3{margin-top:0}
+ul{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px;max-width:68ch}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#E8EDF3;font-weight:600}tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.chips li{background:var(--accbg);color:#07463F;border-radius:14px;padding:3px 12px;font-size:13px;font-weight:500;margin:0}
+.flow{display:flex;flex-direction:column;gap:6px;padding:0;list-style:none;counter-reset:s}
+.flow li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px 8px 44px;position:relative;font-size:14px;margin:0}
+.flow li::before{content:counter(s);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:11px;background:var(--ink);color:#fff;font-size:12px;text-align:center;line-height:22px}
+.flow.old li::before{background:#8A95A8}
+.sim{background:var(--ink);color:#fff;border-radius:14px;padding:28px}
+.sim h3{margin-top:0;color:#fff}.sim p{color:#C9D4E2}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#C9D4E2}
+input[type=number],select{font:inherit;font-size:16px;padding:9px 10px;border-radius:8px;border:1px solid #5B6E86;background:#fff;color:var(--ink)}
+label.chk{flex-direction:row;align-items:center;gap:10px;font-size:15px;color:#fff;padding-top:24px}
+.out{background:#fff;color:var(--ink);border-radius:10px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.badge{font-weight:800;border-radius:8px;padding:6px 14px;font-size:15px}
+.badge.ok{background:var(--ok);color:var(--okt)}.badge.bad{background:var(--bad);color:var(--badt)}.badge.rv{background:var(--warn);color:var(--warnt)}.badge.bl{background:#E2E0F5;color:#2E2670}
+.why{font-size:14px;color:var(--mut);flex:1;min-width:220px}
+.story{border-left:3px solid var(--acc);padding:4px 0 4px 16px;margin-bottom:22px;max-width:70ch}
+.story b{display:block}
+.story small{color:var(--mut)}
+.deliv a{text-decoration:none;font-weight:600}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;gap:0}aside{position:static;height:auto;padding:24px 0 0}nav{flex-direction:row;flex-wrap:wrap;gap:6px}nav a{border:1px solid var(--line);border-radius:16px;padding:5px 12px}.grid2{grid-template-columns:1fr}main{padding-top:32px}}
+.wf{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:18px}
+.ph{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:7px;font-size:12px}
+.ph.w{grid-column:1/-1;border-radius:8px}.ph h4{margin:0 0 2px;font-size:13px}
+.ph .ln{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
+.ph .bt{background:var(--acc);color:#fff;text-align:center;border-radius:6px;padding:7px;font-weight:600;margin-top:auto}
+.ph.w .gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 24px}
+.mm{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:0 0 18px;font-family:inherit;text-align:center}
+.cov-ok{color:var(--okt);font-weight:600}.cov-gap{color:var(--badt);font-weight:600}
+@media(max-width:860px){.ph{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+ <div><div class="who">Nguyễn Thiện Bảo Châu</div><div class="role">Business Analyst<br>Banking &amp; Fintech</div></div>
+ <nav aria-label="Mục lục">
+  <a href="#gioi-thieu">Giới thiệu</a>
+  <a href="#tom-tat">Tóm tắt dự án</a>
+  <a href="#boi-canh">Bối cảnh và mục tiêu</a>
+  <a href="#quy-trinh">Quy trình AS-IS / TO-BE</a>
+  <a href="#quy-tac">Quy tắc nghiệp vụ</a>
+  <a href="#yeu-cau">Yêu cầu và user story</a>
+  <a href="#san-pham">Sản phẩm bàn giao</a>
+  <a href="#bai-hoc">Bài học</a>
+  <a href="#lien-he">Liên hệ</a>
+ </nav>
+</aside>
+<main>
+<section id="gioi-thieu">
+ <h1>Biến quy trình ngân hàng nhiều giấy tờ thành trải nghiệm số.</h1>
+ <p class="lead">Mình là Nguyễn Thiện Bảo Châu, đang theo đuổi vai trò Business Analyst trong ngân hàng và tài chính. Mình quan tâm đến những quy trình tuân thủ quy định, đo lường được và dễ dùng với cả khách hàng lẫn nhân viên vận hành.</p>
+ <p>Trang này là case study mình tự xây dựng để thực hành trọn vòng đời của một BA: khảo sát stakeholder, phân tích quy trình, viết tài liệu yêu cầu, thiết kế wireframe và kiểm thử UAT.</p>
+ <ul class="chips" aria-label="Kỹ năng">
+  <li>Requirement elicitation</li><li>BPMN</li><li>BRD / SRS</li><li>User story</li><li>Use case</li><li>UAT &amp; RTM</li><li>[SQL cơ bản]</li><li>[Jira]</li><li>[Figma]</li><li>[draw.io]</li>
+ </ul>
+ <p class="note">Đây là case study tự thực hiện. Tên ngân hàng là tượng trưng; số liệu, quy trình và quy tắc nghiệp vụ là giả định theo bối cảnh thị trường Việt Nam, không phản ánh hệ thống của tổ chức thực tế nào.</p>
+</section>
+
+<section id="tom-tat">
+ <h2>Số hóa quy trình cho vay tiêu dùng trực tuyến</h2>
+ <p><b>Vai trò:</b> Business Analyst · <b>Thời gian:</b> [số tuần] · <b>Công cụ:</b> [draw.io, Figma, Jira/Notion, Google Sheets]</p>
+ <div class="grid2">
+  <div class="box"><h3>Vấn đề</h3><p>Tại Ngân hàng X, một khoản vay tín chấp mất 5–7 ngày làm việc. Khoảng 35% hồ sơ phải bổ sung giấy tờ, khoảng 40% khách hàng bỏ ngang, và chi phí xử lý mỗi hồ sơ ước tính 450.000 VND.</p></div>
+  <div class="box"><h3>Giải pháp đề xuất</h3><p>Đưa toàn bộ quy trình lên Mobile Banking: eKYC sinh trắc học, tra cứu CIC tự động, chấm điểm bằng rule engine, ký hợp đồng điện tử và giải ngân tự động. Hồ sơ vùng xám chuyển chuyên viên với SLA 4 giờ.</p></div>
+ </div>
+</section>
+
+<section id="boi-canh">
+ <h2>Bối cảnh và mục tiêu đo lường</h2>
+ <div class="scroll"><table>
+  <thead><tr><th>Chỉ số</th><th>Hiện tại</th><th>Mục tiêu sau 12 tháng</th></tr></thead>
+  <tbody>
+   <tr><td>Từ nộp hồ sơ đến giải ngân</td><td>5–7 ngày</td><td>Dưới 4 giờ</td></tr>
+   <tr><td>Hồ sơ phải bổ sung</td><td>35%</td><td>Dưới 10%</td></tr>
+   <tr><td>Tỷ lệ bỏ ngang</td><td>40%</td><td>Dưới 20%</td></tr>
+   <tr><td>Chi phí xử lý mỗi hồ sơ</td><td>450.000 VND</td><td>Dưới 150.000 VND</td></tr>
+   <tr><td>Hồ sơ duyệt tự động (STP)</td><td>0%</td><td>60%</td></tr>
+  </tbody></table></div>
+ <h3>Stakeholder chính</h3>
+ <p>Khối Bán lẻ (sponsor), Quản trị rủi ro, Pháp chế và Tuân thủ, Vận hành, CNTT, chuyên viên tín dụng và khách hàng cá nhân. Rủi ro và Tuân thủ quyết định ngưỡng phê duyệt nên mình làm việc sát với hai nhóm này từ đầu.</p>
+</section>
+
+<section id="quy-trinh">
+ <h2>Từ quy trình thủ công đến quy trình số</h2>
+ <div class="grid2">
+  <div><h3>AS-IS: 9 bước, khách đến quầy hai lần</h3>
+   <ol class="flow old">
+    <li>Khách đến chi nhánh, được tư vấn</li><li>Điền đơn giấy, nộp bản sao giấy tờ</li><li>Chuyên viên kiểm tra hồ sơ, thiếu thì bổ sung</li><li>Nhập liệu vào hệ thống LOS cũ</li><li>Tra cứu CIC thủ công</li><li>Lập tờ trình, gửi email phê duyệt</li><li>Cấp phê duyệt xem xét</li><li>Ký hợp đồng tại quầy</li><li>Vận hành giải ngân</li>
+   </ol></div>
+  <div><h3>TO-BE: 100% trên app, phân luồng tự động</h3>
+   <ol class="flow">
+    <li>Xem hạn mức sơ bộ trên Mobile Banking</li><li>Chọn số tiền và kỳ hạn, xem lịch trả góp</li><li>eKYC: đọc chip CCCD và đối chiếu khuôn mặt</li><li>Xác nhận thông tin điền sẵn và đồng ý xử lý dữ liệu</li><li>Hệ thống gọi CIC, AML và chấm điểm</li><li>Duyệt tự động, từ chối tự động hoặc thẩm định thủ công</li><li>Ký hợp đồng điện tử bằng Smart OTP</li><li>Tự động giải ngân, gửi thông báo</li>
+   </ol></div>
+ </div>
+ <p>Điểm nghẽn mình xác định: nhập liệu trùng lặp, tra cứu CIC thủ công, phê duyệt qua email không có SLA, và bắt khách đến quầy hai lần.</p>
+</section>
+
+<section id="quy-tac">
+ <h2>Quy tắc nghiệp vụ, thử trực tiếp</h2>
+ <p>Phần mình tâm đắc nhất là bảng quyết định, vì đó là chỗ cân bằng giữa tốc độ mà Kinh doanh muốn và mức kiểm soát mà Rủi ro yêu cầu. Bạn có thể nhập thông tin một hồ sơ giả định để xem hệ thống phân luồng thế nào.</p>
+ <div class="sim">
+  <h3>Mô phỏng quyết định hồ sơ vay</h3>
+  <p>Áp dụng các quy tắc BRL-04 đến BRL-09. Dữ liệu chỉ chạy trong trình duyệt của bạn.</p>
+  <form id="f" onsubmit="return false">
+   <div class="fields">
+    <label>Điểm tín dụng (300–900)<input type="number" id="score" min="300" max="900" value="750"></label>
+    <label>Số tiền vay (triệu VND)<input type="number" id="amt" min="10" max="300" value="50"></label>
+    <label>Tỷ lệ nghĩa vụ trả nợ DTI (%)<input type="number" id="dti" min="0" max="100" value="35"></label>
+    <label>Nhóm nợ cao nhất 12 tháng trên CIC<select id="grp"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    <label class="chk"><input type="checkbox" id="aml"> Trùng danh sách AML</label>
+   </div>
+  </form>
+  <div class="out" role="status" aria-live="polite"><span class="badge" id="res"></span><span class="why" id="why"></span></div>
+ </div>
+ <h3>Bảng quyết định</h3>
+ <div class="scroll"><table>
+  <thead><tr><th>Nợ nhóm 2+</th><th>AML</th><th>Điểm</th><th>Số tiền</th><th>Kết quả</th></tr></thead>
+  <tbody>
+   <tr><td>Có</td><td>–</td><td>–</td><td>–</td><td>Từ chối</td></tr>
+   <tr><td>Không</td><td>Có</td><td>–</td><td>–</td><td>Chặn, chuyển Tuân thủ</td></tr>
+   <tr><td>Không</td><td>Không</td><td>≥ 700</td><td>&lt; 100 triệu</td><td>Tự động duyệt</td></tr>
+   <tr><td>Không</td><td>Không</td><td>≥ 700</td><td>≥ 100 triệu</td><td>Thẩm định thủ công</td></tr>
+   <tr><td>Không</td><td>Không</td><td>550–699</td><td>Bất kỳ</td><td>Thẩm định thủ công</td></tr>
+   <tr><td>Không</td><td>Không</td><td>&lt; 550</td><td>Bất kỳ</td><td>Từ chối</td></tr>
+  </tbody></table></div>
+ <p style="margin-top:12px;font-size:14px;color:var(--mut)">Các ngưỡng 700 điểm và 100 triệu là giá trị khởi điểm, thiết kế dạng cấu hình để hiệu chỉnh sau giai đoạn thí điểm.</p>
+</section>
+
+<section id="yeu-cau">
+ <h2>Yêu cầu và user story</h2>
+ <p>Bộ tài liệu có 10 yêu cầu nghiệp vụ (MoSCoW), 9 yêu cầu chức năng và các yêu cầu phi chức năng về hiệu năng, bảo mật và tuân thủ bảo vệ dữ liệu cá nhân. Dưới đây là đầy đủ 10 user story kèm tiêu chí chấp nhận:</p>
+ <div class="story"><b>US-01 · Xem hạn mức vay sơ bộ</b>Là khách hàng nhận lương qua Ngân hàng X, mình muốn xem hạn mức vay sơ bộ trên app để biết mình có thể vay bao nhiêu trước khi nộp hồ sơ.<br><small>Đủ điều kiện (BRL-01, BRL-02) thì hiển thị hạn mức tính theo BRL-03; không đủ thì báo lý do và gợi ý liên hệ chi nhánh; luôn ghi chú hạn mức mang tính tham khảo.</small></div>
+ <div class="story"><b>US-02 · Tính tiền trả góp hằng tháng</b>Là khách hàng, mình muốn tính số tiền trả góp theo số tiền và kỳ hạn đã chọn để cân nhắc khả năng chi trả.<br><small>Số tiền từ 10 triệu đến hạn mức, bội số 1 triệu; kỳ hạn 6, 12, 18, 24, 36, 48 hoặc 60 tháng; hiển thị lãi suất, trả góp, tổng lãi, tổng phải trả và phí; cập nhật dưới 1 giây.</small></div>
+ <div class="story"><b>US-03 · Xác thực danh tính bằng CCCD gắn chip và khuôn mặt</b>Là khách hàng, mình muốn xác thực trên app để không phải đến quầy.<br><small>Given điện thoại hỗ trợ NFC, When áp CCCD, Then hệ thống đọc chip và hiển thị thông tin để xác nhận. Khớp mặt từ 85% và liveness đạt thì sang bước kế tiếp; sai 3 lần thì khóa 24 giờ.</small></div>
+ <div class="story"><b>US-04 · Hàng đợi thẩm định có SLA</b>Là chuyên viên thẩm định, mình muốn xem hồ sơ vùng xám theo SLA còn lại để ưu tiên xử lý.<br><small>Sắp xếp theo SLA tăng dần; dưới 1 giờ đánh dấu đỏ; Duyệt, Từ chối (bắt buộc chọn lý do) hoặc Yêu cầu bổ sung; mọi quyết định được ghi audit trail.</small></div>
+ <div class="story"><b>US-05 · Ký hợp đồng điện tử và giải ngân</b>Là khách hàng được duyệt, mình muốn ký hợp đồng điện tử và nhận tiền ngay vào tài khoản.<br><small>Phải cuộn hết hợp đồng mới bật nút đồng ý; ký bằng Smart OTP, hết hạn sau 120 giây; giải ngân trong 15 phút kèm thông báo và lịch trả nợ; lỗi giải ngân thì tự thử lại và cảnh báo Vận hành sau 2 lần thất bại.</small></div>
+ <div class="story"><b>US-06 · Tự động đánh giá và phân luồng hồ sơ</b>Là hệ thống, cần tự động đánh giá hồ sơ theo bảng quyết định để phân luồng duyệt, từ chối hoặc chuyển thẩm định.<br><small>Gọi CIC trong 60 giây, kiểm tra AML, tính DTI, áp dụng BRL-04 đến BRL-10; CIC timeout thì thử lại 2 lần rồi chuyển thẩm định thủ công; AML hit thì chặn hồ sơ và báo Tuân thủ.</small></div>
+ <div class="story"><b>US-07 · Thông báo trạng thái hồ sơ</b>Là khách hàng, mình muốn nhận thông báo trạng thái hồ sơ theo thời gian thực để không phải tự theo dõi.<br><small>Gửi push, SMS hoặc email khi hồ sơ được duyệt, bị từ chối, cần bổ sung và khi giải ngân thành công.</small></div>
+ <div class="story"><b>US-08 · Dashboard KPI cho quản lý</b>Là cán bộ quản lý, mình muốn xem hồ sơ theo trạng thái, tỷ lệ duyệt tự động và drop-off theo từng bước để điều chỉnh quy trình.<br><small>Hiển thị 4 KPI chính (số hồ sơ, tỷ lệ STP, thời gian xử lý trung bình, tỷ lệ bỏ ngang) và phễu chuyển đổi; lọc được theo kỳ.</small></div>
+ <div class="story"><b>US-09 · Ghi vết mọi thao tác và quyết định</b>Là bộ phận Tuân thủ, mình muốn mọi thao tác và quyết định đều được ghi vết để kiểm tra và truy xuất khi cần.<br><small>Ghi người thực hiện, thời gian, giá trị trước và sau cho mọi sự kiện, kể cả quyết định tự động của hệ thống.</small></div>
+ <div class="story"><b>US-10 · Lưu hồ sơ dở dang</b>Là khách hàng, mình muốn lưu hồ sơ đang điền dở để tiếp tục sau mà không phải làm lại.<br><small>Lưu tiến độ theo từng bước; đăng nhập lại thì quay về đúng bước đã dừng. Mức ưu tiên Could, dự kiến sprint cuối.</small></div>
+ <h3>Rủi ro chính và cách giảm thiểu</h3>
+ <ul>
+  <li>Gian lận danh tính: liveness detection, đọc chip CCCD, giới hạn số lần thử.</li>
+  <li>Nợ xấu tăng do duyệt tự động: bắt đầu hạn mức thấp, theo dõi theo vintage, hiệu chỉnh scorecard hằng quý.</li>
+  <li>API đối tác không ổn định: cơ chế thử lại và chuyển sang thẩm định thủ công.</li>
+ </ul>
+</section>
+
+<section id="san-pham">
+ <h2>Sản phẩm bàn giao</h2>
+ <p>Toàn bộ sản phẩm của dự án được trình bày ngay dưới đây.</p>
+ <h3 id="brd">1. BRD / SRS</h3>
+ <p><b>Yêu cầu nghiệp vụ (MoSCoW)</b></p><div class="scroll" id="t-br"></div>
+ <p style="margin-top:16px"><b>Yêu cầu chức năng</b></p><div class="scroll" id="t-fr"></div>
+ <p style="margin-top:16px"><b>Phi chức năng:</b> phản hồi dưới 3 giây mỗi màn hình, 500 hồ sơ đồng thời; TLS 1.2+ và phân quyền theo vai trò; tuân thủ quy định NHNN về định danh điện tử và Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân; uptime 99,5% và có phương án khi API CIC hoặc eKYC không phản hồi.</p>
+ <h3 id="bpmn">2. Sơ đồ quy trình AS-IS và TO-BE</h3>
+ <p><b>AS-IS</b></p>
+ <pre class="mermaid mm">flowchart TD
+ A[Khách đến chi nhánh] --> B[Điền đơn giấy, nộp giấy tờ]
+ B --> C{Hồ sơ đủ?}
+ C -- Không --> B
+ C -- Có --> D[Nhập liệu vào LOS]
+ D --> E[Tra cứu CIC thủ công]
+ E --> F[Lập tờ trình, gửi email]
+ F --> G{Cấp phê duyệt}
+ G -- Làm rõ --> F
+ G -- Từ chối --> H[Thông báo khách]
+ G -- Duyệt --> I[Ký hợp đồng tại quầy]
+ I --> J[Vận hành giải ngân]</pre>
+ <p><b>TO-BE</b></p>
+ <pre class="mermaid mm">flowchart TD
+ A[Chọn Vay tiêu dùng trên app] --> B[Hạn mức sơ bộ]
+ B --> C[Chọn số tiền, kỳ hạn]
+ C --> D[eKYC sinh trắc học]
+ D --> E[Xác nhận thông tin điền sẵn]
+ E --> F[CIC, Scorecard, AML]
+ F --> G{Kết quả}
+ G -- Điểm cao --> H[Tự động duyệt]
+ G -- Điểm thấp hoặc blacklist --> I[Tự động từ chối]
+ G -- Vùng xám --> J[Chuyên viên thẩm định]
+ J --> H
+ J --> I
+ H --> K[Ký hợp đồng điện tử bằng OTP]
+ K --> L[Tự động giải ngân]</pre>
+ <h3 id="backlog">3. Product backlog</h3>
+ <div class="scroll" id="t-bl"></div>
+ <p class="note" style="margin-top:12px">Story point là ước lượng minh họa cho case study.</p>
+ <h3 id="wire">4. Wireframe</h3>
+ <div class="wf" id="wf"></div>
+ <h3 id="erd">5. ERD và sequence diagram</h3>
+ <p><b>ERD</b></p>
+ <pre class="mermaid mm">erDiagram
+ CUSTOMER ||--o{ LOAN_APPLICATION : submits
+ CUSTOMER ||--o{ CONSENT : gives
+ LOAN_APPLICATION ||--|| EKYC_RESULT : verified_by
+ LOAN_APPLICATION ||--|| CIC_RESULT : checked_by
+ LOAN_APPLICATION ||--|| CREDIT_DECISION : evaluated_into
+ LOAN_APPLICATION ||--o| LOAN_CONTRACT : results_in
+ LOAN_CONTRACT ||--|| LOAN : creates
+ LOAN ||--|{ REPAYMENT_SCHEDULE : has
+ LOAN_APPLICATION ||--o{ AUDIT_LOG : records
+ CUSTOMER {
+ string customer_cif PK
+ decimal monthly_income
+ }
+ LOAN_APPLICATION {
+ string application_id PK
+ string customer_cif FK
+ decimal requested_amount
+ int tenor_months
+ string status
+ }
+ EKYC_RESULT {
+ decimal face_match_score
+ boolean liveness_passed
+ int attempt_count
+ }
+ CIC_RESULT {
+ int cic_debt_group
+ datetime queried_at
+ }
+ CREDIT_DECISION {
+ int credit_score
+ decimal dti_ratio
+ boolean aml_hit
+ string decision_status
+ }
+ LOAN_CONTRACT {
+ decimal interest_rate
+ datetime signed_at
+ }
+ LOAN {
+ decimal disbursed_amount
+ string disbursement_status
+ }
+ REPAYMENT_SCHEDULE {
+ int installment_no
+ date due_date
+ }
+ AUDIT_LOG {
+ string actor
+ string action
+ datetime event_time
+ }</pre>
+ <p><b>Sequence diagram: CIC, Decision Engine, Core Banking</b></p>
+ <pre class="mermaid mm">sequenceDiagram
+ autonumber
+ actor KH as Khách hàng
+ participant APP as Mobile App
+ participant DE as Decision Engine
+ participant CIC as API CIC
+ participant AML as AML
+ actor CV as Chuyên viên
+ participant CB as Core Banking
+ KH->>APP: Xác nhận thông tin vay
+ APP->>DE: Gửi hồ sơ
+ DE->>CIC: Tra cứu lịch sử tín dụng
+ alt CIC phản hồi trong 60 giây
+ CIC-->>DE: Nhóm nợ, dư nợ
+ else Timeout sau 2 lần thử lại
+ DE->>CV: Thẩm định thủ công, SLA 4 giờ
+ end
+ DE->>AML: Kiểm tra danh sách đen
+ AML-->>DE: Kết quả
+ DE->>DE: Tính DTI, chấm điểm, bảng quyết định
+ alt Tự động duyệt
+ DE-->>APP: APPROVED
+ KH->>APP: Ký bằng Smart OTP
+ APP->>CB: Tạo khoản vay, giải ngân
+ CB-->>APP: Thành công
+ else Vùng xám
+ DE->>CV: Tạo task thẩm định
+ CV-->>DE: Duyệt hoặc từ chối
+ else Từ chối hoặc AML hit
+ DE-->>APP: REJECTED hoặc BLOCKED
+ end</pre>
+ <h3 id="uat">6. UAT test cases và RTM</h3>
+ <div class="scroll" id="t-uat"></div>
+ <p style="margin-top:16px"><b>Ma trận truy vết yêu cầu (RTM)</b></p><div class="scroll" id="t-rtm"></div>
+</section>
+
+<section id="bai-hoc">
+ <h2>Bài học rút ra</h2>
+ <ul>
+  <li>Ở ngân hàng, một yêu cầu hiếm khi chỉ thuộc về một bên. Đưa Rủi ro và Tuân thủ vào từ đầu thay vì chờ đến lúc nghiệm thu.</li>
+  <li>Ngưỡng phê duyệt nên là tham số cấu hình, vì chúng sẽ đổi sau thí điểm và khi chính sách thay đổi.</li>
+  <li>Mỗi điểm tích hợp bên thứ ba (eKYC, CIC) cần luồng ngoại lệ và phương án dự phòng ngay khi viết yêu cầu.</li>
+  <li>Ma trận truy vết giúp phát hiện sớm yêu cầu chưa có test case.</li>
+  <li>Nếu làm tiếp, mình sẽ bổ sung phân tích chi phí lợi ích và kế hoạch theo dõi nợ xấu theo từng nhóm hạn mức.</li>
+ </ul>
+</section>
+
+<section id="lien-he">
+ <h2>Liên hệ</h2>
+ <p><a href="mailto:chaubaonguyenthien@gmail.com">chaubaonguyenthien@gmail.com</a> · <a href="tel:+84935027649">0935 027 649</a></p>
+ <footer>© 2026 Nguyễn Thiện Bảo Châu. Case study mang tính minh họa.</footer>
+</section>
+</main>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function run(){
+    var s=+$('score').value,a=+$('amt').value,d=+$('dti').value,g=+$('grp').value,m=$('aml').checked,r,c,w;
+    if(g>=2){r='Từ chối';c='bad';w='Nợ nhóm 2 trở lên trong 12 tháng gần nhất (BRL-05).'}
+    else if(m){r='Bị chặn';c='bl';w='Trùng danh sách AML, chuyển bộ phận Tuân thủ (BRL-09). Khách hàng chỉ nhận thông báo trung lập.'}
+    else if(d>50){r='Từ chối';c='bad';w='DTI vượt 50% (BRL-04).'}
+    else if(s<550){r='Từ chối';c='bad';w='Điểm tín dụng dưới 550 (BRL-08).'}
+    else if(s>=700&&a<100){r='Tự động duyệt';c='ok';w='Điểm từ 700 và khoản vay dưới 100 triệu (BRL-06). Giải ngân sau khi khách ký hợp đồng điện tử.'}
+    else{r='Thẩm định thủ công';c='rv';w='Hồ sơ vùng xám: điểm 550–699 hoặc khoản vay từ 100 triệu (BRL-07). Chuyển chuyên viên với SLA 4 giờ.'}
+    var b=$('res');b.textContent=r;b.className='badge '+c;$('why').textContent=w;
+  }
+  ['score','amt','dti','grp','aml'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});
+  run();
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+(function(){
+var T=function(id,hd,rows){var e=document.getElementById(id);e.innerHTML='<table><thead><tr>'+hd.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'};
+var BR=[['BR-01','Đăng ký vay hoàn toàn trên Mobile Banking, không cần đến quầy','Must'],['BR-02','Xác thực sinh trắc học theo quy định NHNN','Must'],['BR-03','Tự động đánh giá tín dụng và ra quyết định trong 5 phút với hồ sơ đủ điều kiện','Must'],['BR-04','Hiển thị rõ lãi suất, phí, tổng phải trả trước khi ký','Must'],['BR-05','Hồ sơ vùng xám chuyển chuyên viên, SLA 4 giờ làm việc','Must'],['BR-06','Lưu vết (audit trail) mọi thao tác và quyết định','Must'],['BR-07','Thông báo trạng thái hồ sơ theo thời gian thực','Should'],['BR-08','Dashboard báo cáo cho Bán lẻ và Rủi ro','Should'],['BR-09','Lưu hồ sơ dở dang và tiếp tục sau','Could'],['BR-10','Gợi ý bảo hiểm kèm khoản vay','Won\'t (giai đoạn 1)']];
+T('t-br',['Mã','Yêu cầu nghiệp vụ','Ưu tiên'],BR);
+T('t-fr',['Mã','Yêu cầu chức năng','BR'],[['FR-01','Hiển thị hạn mức sơ bộ theo thu nhập trung bình 6 tháng','BR-01'],['FR-02','Công cụ tính khoản vay: số tiền, kỳ hạn, trả góp hằng tháng','BR-04'],['FR-03','Đọc chip CCCD qua NFC, khớp khuôn mặt từ 85%','BR-02'],['FR-04','Gọi API CIC, nhận kết quả nhóm nợ trong tối đa 60 giây','BR-03'],['FR-05','Decision engine phân luồng theo điểm tín dụng và quy tắc nghiệp vụ','BR-03, BR-05'],['FR-06','Tạo hợp đồng điện tử, ký bằng Smart OTP','BR-01'],['FR-07','Gọi API Core Banking để tạo khoản vay và giải ngân','BR-01'],['FR-08','Hàng đợi thẩm định hiển thị SLA còn lại','BR-05'],['FR-09','Ghi log: người thực hiện, thời gian, giá trị trước và sau','BR-06']]);
+T('t-bl',['ID','Epic','User story','Ưu tiên','SP','BR'],[['US-01','Đăng ký vay','Xem hạn mức vay sơ bộ trên app','Must',5,'BR-01'],['US-02','Đăng ký vay','Tính tiền trả góp theo số tiền và kỳ hạn','Must',3,'BR-04'],['US-03','Định danh, thẩm định','Xác thực bằng CCCD gắn chip và khuôn mặt','Must',8,'BR-02'],['US-04','Định danh, thẩm định','Chuyên viên xem hàng đợi vùng xám có SLA','Must',8,'BR-05'],['US-05','Ký hợp đồng, giải ngân','Ký hợp đồng điện tử và nhận tiền ngay','Must',8,'BR-01'],['US-06','Định danh, thẩm định','Hệ thống tự phân luồng hồ sơ theo bảng quyết định','Must',13,'BR-03'],['US-07','Theo dõi, báo cáo','Nhận thông báo trạng thái hồ sơ','Should',3,'BR-07'],['US-08','Theo dõi, báo cáo','Dashboard KPI cho quản lý','Should',5,'BR-08'],['US-09','Tuân thủ','Ghi vết mọi thao tác và quyết định','Must',5,'BR-06'],['US-10','Đăng ký vay','Lưu hồ sơ dở dang','Could',3,'BR-09']]);
+var W=[['1. Hạn mức sơ bộ',[['Hạn mức','180.000.000 ₫'],['Lãi suất','từ [x]%'],['Kỳ hạn','6–60 tháng']],'Đăng ký ngay'],['2. Tính khoản vay',[['Số tiền','100.000.000 ₫'],['Kỳ hạn','24 tháng'],['Trả góp/tháng','[x] ₫'],['Tổng phải trả','[x] ₫']],'Tiếp tục'],['3. eKYC',[['Quét CCCD chip','Đã đọc'],['Chụp khuôn mặt','Đang xác thực']],'Chụp ảnh'],['4. Xác nhận thông tin',[['Họ tên','Nguyễn Văn A'],['Thu nhập 6 tháng','[x] ₫'],['Đồng ý xử lý dữ liệu','☐']],'Gửi hồ sơ'],['5. Chờ kết quả',[['Xác thực','✓'],['Tra cứu CIC','✓'],['Chấm điểm','đang xử lý'],['Quyết định','chờ']],'Về trang chủ'],['6. Kết quả, hợp đồng',[['Hồ sơ','Đã duyệt'],['Số tiền','100.000.000 ₫'],['Hợp đồng','Cuộn để đồng ý'],['OTP','• • • • • •']],'Ký bằng Smart OTP']];
+var wf=document.getElementById('wf');
+wf.innerHTML=W.map(function(s){return'<div class="ph"><h4>'+s[0]+'</h4>'+s[1].map(function(l){return'<div class="ln"><span>'+l[0]+'</span><b>'+l[1]+'</b></div>'}).join('')+'<div class="bt">'+s[2]+'</div></div>'}).join('')+
+'<div class="ph w"><h4>7. Nội bộ: hàng đợi thẩm định</h4><div class="gl"><div class="ln"><span>Mã hồ sơ</span><b>LA…012</b></div><div class="ln"><span>Số tiền</span><b>150 triệu</b></div><div class="ln"><span>Điểm</span><b>740</b></div><div class="ln"><span>SLA còn lại</span><b style="color:#8A1C1C">0h 42m</b></div></div><div class="ln"><span>Bộ lọc: Tất cả · Sắp quá SLA · Từ 100 triệu</span><b>Duyệt · Từ chối · Bổ sung</b></div></div>'+
+'<div class="ph w"><h4>8. Dashboard quản lý</h4><div class="gl"><div class="ln"><span>Hồ sơ nhận</span><b>[x]</b></div><div class="ln"><span>Duyệt tự động (STP)</span><b>[x]%</b></div><div class="ln"><span>Xử lý TB</span><b>[x] giờ</b></div><div class="ln"><span>Bỏ ngang</span><b>[x]%</b></div></div><div class="ln"><span>Phễu: Xem hạn mức → Chọn vay → eKYC → Gửi hồ sơ → Ký → Giải ngân</span><b>tỷ lệ [x]%</b></div></div>';
+var U=[['TC-01','Đủ điều kiện xem hạn mức (thu nhập 15 triệu, 8 tháng lương)','Hạn mức 180 triệu','BR-01'],['TC-02','Nhận lương dưới 6 tháng','Thông báo không đủ điều kiện','BR-01'],['TC-03','Điểm 750, vay 50 triệu, nợ nhóm 1','APPROVED','BR-03'],['TC-04','Điểm 750, vay 150 triệu','PENDING_REVIEW, SLA 4 giờ','BR-05'],['TC-05','Nợ nhóm 2 cách đây 5 tháng','REJECTED','BR-03'],['TC-06','DTI vượt 50%','REJECTED','BR-03'],['TC-07','eKYC thất bại 3 lần','Khóa 24 giờ','BR-02'],['TC-08','API CIC timeout','Thử lại 2 lần, chuyển PENDING_REVIEW','BR-03'],['TC-09','Nhập OTP sau 130 giây','Báo lỗi, cho gửi lại','BR-01'],['TC-10','Khách trùng danh sách AML','BLOCKED, cảnh báo Tuân thủ','BR-03'],['TC-11','Xem chi phí trước khi ký','Hiển thị lãi, phí, tổng phải trả','BR-04'],['TC-12','Chuyên viên từ chối hồ sơ','Audit log ghi đủ người, thời gian, lý do','BR-06'],['TC-13','Giải ngân thành công','Khách nhận thông báo kèm lịch trả nợ','BR-07'],['TC-14','Dashboard với 100 hồ sơ mẫu','KPI khớp dữ liệu nguồn','BR-08'],['TC-15','Thoát giữa chừng rồi đăng nhập lại','Quay lại đúng bước đã dừng','BR-09']];
+T('t-uat',['TC','Kịch bản','Kết quả mong đợi','BR'],U);
+T('t-rtm',['BR','Yêu cầu','Số test case','Độ bao phủ'],BR.map(function(b){var n=U.filter(function(u){return u[3]===b[0]}).length,w=b[2].indexOf('Won')===0;return[b[0],b[1],n,w?'Ngoài phạm vi':n>0?'<span class="cov-ok">Đã bao phủ</span>':'<span class="cov-gap">Thiếu</span>']}));
+if(window.mermaid){mermaid.initialize({startOnLoad:false,theme:'neutral',securityLevel:'strict'});mermaid.run({querySelector:'.mermaid'})}
+})();
+</script>
+</body>
+</html>
